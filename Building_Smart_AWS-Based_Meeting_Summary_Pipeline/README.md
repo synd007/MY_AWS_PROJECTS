@@ -1,6 +1,6 @@
-# Serverless Event-Driven Meeting Transcription Pipeline (AWS)
+# Building Smart AWS-Based Meeting Summary Pipeline (AWS)
 
-## 📌 Project Overview
+##  Project Overview
 
 This project implements a fully serverless, event-driven meeting transcription and analysis pipeline using AWS managed services.
 
@@ -15,7 +15,7 @@ The solution demonstrates asynchronous workflow orchestration, secure IAM role d
 
 ---
 
-## 🏗 Architecture Pattern
+##  Architecture Pattern
 
 Asynchronous Event-Driven Serverless Workflow
 
@@ -31,7 +31,7 @@ Architecture Flow:
 
 ---
 
-## 🛠 AWS Services Used
+##  AWS Services Used
 
 - Amazon S3
 - AWS Lambda
@@ -40,56 +40,34 @@ Architecture Flow:
 - Amazon CloudWatch
 - AWS IAM
 
----
-
-## 📂 Repository Structure
-
-aws-serverless-meeting-transcription-pipeline/
-│
-├── README.md
-├── architecture/
-│   └── architecture-diagram.png
-│
-├── documentation/
-│   ├── s3-event-notification.png
-│   ├── lambda-start-env.png
-│   ├── cloudwatch-start-log.png
-│   ├── eventbridge-rule.png
-│   ├── lambda-process-env.png
-│   ├── cloudwatch-process-log.png
-│   ├── s3-transcript-output.png
-│   ├── s3-analysis-output.png
-│   ├── iam-start-policy.png
-│   └── iam-process-policy.png
-│
-├── code/
-│   ├── start_transcription.py
-│   └── process_transcription.py
-│
-└── policies/
 
 ---
 
-## 🚀 Deployment Steps
+##  Deployment Steps
 
-### Step 1 — Create S3 Bucket
+### Step 1  Create S3 Bucket
 
 Create an S3 bucket and the following prefixes:
 
 input/raw-audio/
+
 output/transcripts/
+
 output/analysis/
 
 ---
 
-### Step 2 — Create Lambda: StartTranscriptionJob
+### Step 2  Create Lambda: StartTranscriptionJob
 
 Runtime: Python 3.x
 
 Environment Variables:
 
 S3_BUCKET = your-bucket-name
+
 OUTPUT_PREFIX = output/transcripts
+
+
 
 Attach IAM permissions:
 
@@ -102,7 +80,7 @@ Upload: start_transcription.py
 
 ---
 
-### Step 3 — Configure S3 Event Notification
+### Step 3  Configure S3 Event Notification
 
 Trigger configuration:
 
@@ -113,14 +91,16 @@ Trigger configuration:
 
 ---
 
-### Step 4 — Create Lambda: ProcessTranscriptionResults
+### Step 4  Create Lambda: ProcessTranscriptionResults
 
 Runtime: Python 3.x
 
 Environment Variables:
 
 S3_BUCKET = your-bucket-name
+
 INPUT_PREFIX = output/transcripts
+
 OUTPUT_PREFIX = output/analysis
 
 Attach IAM permissions:
@@ -132,42 +112,56 @@ Upload: process_transcription.py
 
 ---
 
-### Step 5 — Create EventBridge Rule
+### Step 5  Create EventBridge Rule
 
 Event Pattern:
 
 Source: aws.transcribe
+
 Detail Type: Transcribe Job State Change
+
 TranscriptionJobStatus = COMPLETED
+
 
 Target:
 ProcessTranscriptionResults Lambda
 
 ---
 
-## 🖥 AWS CLI / CloudShell Commands Used
+##  AWS CLI / CloudShell Commands Used
 
 Download sample audio:
 
 wget https://raw.githubusercontent.com/pluralsight-cloud/Lab-Build-a-Smart-Meeting-Summarizer-Pipeline-using-AWS/refs/heads/main/meeting-recording.m4a -O meeting-recording.m4a
 
+
 Create S3 folder structure:
 
 aws s3api put-object --bucket <YOUR_BUCKET_NAME> --key output/
+
 aws s3api put-object --bucket <YOUR_BUCKET_NAME> --key output/transcripts/
+
 aws s3api put-object --bucket <YOUR_BUCKET_NAME> --key output/analysis/
+
+
 
 Upload audio file:
 
 aws s3 cp meeting-recording.m4a s3://<YOUR_BUCKET_NAME>/input/raw-audio/
 
+
+
 Verify upload:
 
 aws s3 ls s3://<YOUR_BUCKET_NAME>/input/raw-audio/
 
+
+
 List entire bucket:
 
 aws s3 ls s3://<YOUR_BUCKET_NAME> --recursive
+
+
 
 Check transcription jobs:
 
@@ -175,7 +169,7 @@ aws transcribe list-transcription-jobs
 
 ---
 
-## 🔐 IAM Security Design
+##  IAM Security Design
 
 The architecture follows the Principle of Least Privilege.
 
@@ -191,11 +185,10 @@ ProcessTranscriptionResults Role:
 - s3:GetObject (restricted to transcripts)
 - s3:PutObject (restricted to analysis)
 
-Separate roles reduce blast radius and enforce service boundaries.
 
 ---
 
-## 📈 Scalability
+##  Scalability
 
 - Lambda auto-scales per event
 - S3 provides unlimited storage
@@ -205,7 +198,7 @@ Separate roles reduce blast radius and enforce service boundaries.
 
 ---
 
-## 🧹 Cleanup
+##  Cleanup
 
 To avoid AWS charges:
 
@@ -220,4 +213,5 @@ To avoid AWS charges:
 ## 👨🏽‍💻 Author
 
 John Eyo
-Cloud Engineer | AWS Architecture Enthusiast
+
+AWS Architecture Enthusiast
